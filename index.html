@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Renewable Energy System</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4faff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #1e90ff;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #1e90ff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #0b6fc2;
+}
+
+.section {
+  display: none;
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------------- PIEZO ---------------- */
+
+.piezo-box {
+  width: 200px;
+  height: 150px;
+  border: 2px solid #1e90ff;
+  border-radius: 10px;
+  margin: auto;
+  position: relative;
+}
+
+.foot {
+  font-size: 40px;
+  position: absolute;
+  top: 20px;
+  left: 80px;
+  animation: step 1.5s infinite;
+}
+
+.tile {
+  width: 100px;
+  height: 18px;
+  background: #d6ecff;
+  position: absolute;
+  bottom: 45px;
+  left: 50px;
+}
+
+.spark {
+  position: absolute;
+  bottom: 15px;
+  left: 90px;
+  opacity: 0;
+  font-size: 24px;
+  animation: spark 1.5s infinite;
+}
+
+@keyframes step {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(25px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes spark {
+  0%,40% { opacity: 0; }
+  60%,100% { opacity: 1; }
+}
+
+/* ---------------- WIND ---------------- */
+
+.wind-box {
+  width: 200px;
+  height: 150px;
+  border: 2px solid #1e90ff;
+  border-radius: 10px;
+  margin: auto;
+  position: relative;
+}
+
+.wind {
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  font-size: 26px;
+  animation: windMove 1.5s infinite linear;
+}
+
+.turbine {
+  position: absolute;
+  top: 55px;
+  left: 85px;
+  font-size: 40px;
+  animation: rotate 1.2s infinite linear;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes windMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(40px); }
+}
+
+/* ---------------- SOLAR ---------------- */
+
+.solar-box {
+  width: 200px;
+  height: 150px;
+  border: 2px solid #1e90ff;
+  border-radius: 10px;
+  margin: auto;
+  position: relative;
+}
+
+.sun {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 30px;
+  animation: sunMove 3s infinite alternate;
+}
+
+.panel {
+  position: absolute;
+  bottom: 30px;
+  left: 60px;
+  font-size: 30px;
+  animation: panelTilt 3s infinite alternate;
+}
+
+@keyframes sunMove {
+  from { left: 10px; }
+  to { left: 140px; }
+}
+
+@keyframes panelTilt {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+</style>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(sec => sec.style.display = "none");
+  document.getElementById(id).style.display = "block";
+}
+</script>
+</head>
+
+<body>
+
+<h1>⚡ Smart Renewable Energy System ⚡</h1>
+
+<button onclick="showSection('intro')">🏠 Introduction</button>
+<button onclick="showSection('piezo')">👣 Piezoelectric Footpath</button>
+<button onclick="showSection('wind')">🌬️ Wind Turbine</button>
+<button onclick="showSection('solar')">☀️ Solar Panel</button>
+
+<!-- INTRO -->
+<div id="intro" class="section" style="display:block;">
+  <h2>Introduction</h2>
+  <p>
+    This project demonstrates how renewable energy can be generated using
+    <b>human movement, wind, and sunlight</b>.
+    Our aim is to reduce dependence on non-renewable energy sources
+    and promote clean energy solutions.
+  </p>
+</div>
+
+<!-- PIEZO -->
+<div id="piezo" class="section">
+  <h2>👣 Piezoelectric Footpath</h2>
+  <div class="piezo-box">
+    <div class="foot">👣</div>
+    <div class="tile"></div>
+    <div class="spark">⚡</div>
+  </div>
+  <p>
+    Piezoelectric sensors generate electricity when pressure is applied.
+    When people walk on the footpath, mechanical energy is converted into electrical energy.
+  </p>
+</div>
+
+<!-- WIND -->
+<div id="wind" class="section">
+  <h2>🌬️ Wind Turbine</h2>
+  <div class="wind-box">
+    <div class="wind">🌬️</div>
+    <div class="turbine">⚙️</div>
+  </div>
+  <p>
+    Wind energy rotates the turbine blades.
+    This rotation drives a generator that produces electrical energy.
+  </p>
+</div>
+
+<!-- SOLAR -->
+<div id="solar" class="section">
+  <h2>☀️ Solar Panel</h2>
+  <div class="solar-box">
+    <div class="sun">☀️</div>
+    <div class="panel">🔋</div>
+  </div>
+  <p>
+    Solar panels convert sunlight into electrical energy.
+    Tracking systems allow panels to face the sun for maximum power generation.
+  </p>
+</div>
+
+</body>
+</html>
